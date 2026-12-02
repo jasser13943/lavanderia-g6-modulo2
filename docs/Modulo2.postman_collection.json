@@ -1,0 +1,543 @@
+{
+  "info": {
+    "name": "Lavanderia G6 - Modulo 2 Recoleccion",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "01 Login conductor1 (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}auth/login/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "auth",
+            "login",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre_usuario\": \"conductor1\",\n  \"clave\": \"Conductor123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j.data && j.data.token) pm.collectionVariables.set('token', j.data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "01b Login forma del manual (GET)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}auth/conductor1/Conductor123/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "auth",
+            "conductor1",
+            "Conductor123",
+            ""
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j.data && j.data.token) pm.collectionVariables.set('token', j.data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "02 Prendas para el conteo",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/prendas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            "prendas",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "03 Paradas del dia",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/paradas/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            "paradas",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "04 Registrar recoleccion (CU05+CU06)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cliente_id\": 1,\n  \"parada_id\": 1,\n  \"observaciones\": \"Manteles con manchas fuertes\",\n  \"detalle\": [\n    {\n      \"tipo_prenda_id\": 1,\n      \"cantidad\": 150,\n      \"peso_kg\": 112.5\n    },\n    {\n      \"tipo_prenda_id\": 2,\n      \"cantidad\": 200,\n      \"peso_kg\": 80\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j.data && j.data.boleta_rec_id) pm.collectionVariables.set('boleta_id', j.data.boleta_rec_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "05 Ver boleta (P06)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/{{boleta_id}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            "{{boleta_id}}",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "06 Corregir conteo (CU07 2a)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/{{boleta_id}}/corregir/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            "{{boleta_id}}",
+            "corregir",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"detalle\": [\n    {\n      \"tipo_prenda_id\": 1,\n      \"cantidad\": 148,\n      \"peso_kg\": 111\n    },\n    {\n      \"tipo_prenda_id\": 2,\n      \"cantidad\": 200,\n      \"peso_kg\": 80\n    }\n  ]\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j.data && j.data.boleta_rec_id) pm.collectionVariables.set('boleta_id', j.data.boleta_rec_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "07 Cliente no firma (CU06 3a)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/{{boleta_id}}/rechazo/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            "{{boleta_id}}",
+            "rechazo",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"motivo\": \"Gerente ausente\"\n}"
+        }
+      }
+    },
+    {
+      "name": "08 Firmar boleta y crear orden (CU07)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/{{boleta_id}}/firma/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            "{{boleta_id}}",
+            "firma",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firma\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGCAIAAAB4jOjWAAAARElEQVR4nE2OwQ0AQQgCp/+m5xIR93yoCEEAUc0kC4OYQ9bHzy3KUSxMufwTH9le4z42Lpba9z93GmWDnc4IzoyCZvkAtrxrlWWJOhkAAAAASUVORK5CYII=\",\n  \"nombre_firmante\": \"Lic. Carlos Mendoza\"\n}"
+        }
+      }
+    },
+    {
+      "name": "09 Imprimir boleta (CU08, HTML)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/{{boleta_id}}/imprimir/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            "{{boleta_id}}",
+            "imprimir",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "10 Boletas firmadas",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/?estado=Firmada",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            ""
+          ],
+          "query": [
+            {
+              "key": "estado",
+              "value": "Firmada"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "11 ERROR firmar otra vez (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/{{boleta_id}}/firma/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            "{{boleta_id}}",
+            "firma",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firma\": \"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAGCAIAAAB4jOjWAAAARElEQVR4nE2OwQ0AQQgCp/+m5xIR93yoCEEAUc0kC4OYQ9bHzy3KUSxMufwTH9le4z42Lpba9z93GmWDnc4IzoyCZvkAtrxrlWWJOhkAAAAASUVORK5CYII=\",\n  \"nombre_firmante\": \"Lic. Carlos Mendoza\"\n}"
+        }
+      }
+    },
+    {
+      "name": "12 ERROR sin token (400)",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            ""
+          ]
+        }
+      }
+    },
+    {
+      "name": "13 ERROR cantidad cero (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cliente_id\": 1,\n  \"detalle\": [\n    {\n      \"tipo_prenda_id\": 1,\n      \"cantidad\": 0,\n      \"peso_kg\": 5\n    }\n  ]\n}"
+        }
+      }
+    },
+    {
+      "name": "14 Login supervisor1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}auth/login/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "auth",
+            "login",
+            ""
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre_usuario\": \"supervisor1\",\n  \"clave\": \"Supervisor123\"\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const j = pm.response.json();",
+              "if (j.data && j.data.token) pm.collectionVariables.set('token', j.data.token);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "15 Supervisor: pendientes de firma",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{token}}"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}recolecciones/?estado=Pendiente%20de%20firma",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "recolecciones",
+            ""
+          ],
+          "query": [
+            {
+              "key": "estado",
+              "value": "Pendiente%20de%20firma"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost/api-rest-composer/public/"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "boleta_id",
+      "value": "1"
+    }
+  ]
+}
